@@ -1,0 +1,35 @@
+name: DTPS Text Processing
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'examples/**'
+      - 'packages/**'
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install and build
+        run: npm ci && npm run build
+
+      - name: Process template (DTPS)
+        id: dtps
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node packages/orchestrator/bin/dtps.js \
+            --template-file examples/hello.md \
+            --vars-file examples/vars-missing.yaml \
+            --output dist/processed.md | tee dist/metrics.json
+
+      - name: Show result
+        run: cat dist/processed.md

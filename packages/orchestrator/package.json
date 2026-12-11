@@ -1,0 +1,15 @@
+{
+  "name": "@dtps/orchestrator",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "bin": {
+    "dtps": "./bin/dtps.js"
+  },
+  "dependencies": {
+    "@dtps/core": "1.0.0"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').cpSync('src','lib',{recursive:true,filter:p=>p.endsWith('.js')})\"",
+    "test": "node --test test/*.test.js"
+  }
+}

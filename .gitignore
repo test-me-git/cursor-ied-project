@@ -1,0 +1,8 @@
+node_modules/
+dist/
+packages/core/dist/
+packages/mcp-server/dist/
+packages/orchestrator/lib/
+reference/
+*.log
+.DS_Store
