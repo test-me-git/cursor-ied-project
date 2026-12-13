@@ -7,6 +7,7 @@
     "packages/*"
   ],
   "scripts": {
+    "postinstall": "npm run build -w @dtps/mcp-server",
     "build": "npm run build -w @dtps/mcp-server -w @dtps/orchestrator",
     "test": "npm test -w @dtps/core -w @dtps/orchestrator",
     "process": "node packages/orchestrator/bin/dtps.js",

@@ -80,11 +80,19 @@ Each run reports:
 
 See `.github/workflows/dtps-process.yml`. Output field compatible with `updated-text` from the reference action.
 
-## Cursor usage
+## Cursor usage (Customize / MCP pane)
 
-1. Enable MCP server `dtps-text-processing` in `.vscode/mcp.json`.
-2. Invoke skill **dtps-orchestrate** for end-to-end runs.
-3. Use **complex-template-resolver** agent only when `complexity.needsAgent` is true.
+Cursor does **not** read `.vscode/mcp.json` for MCP. Use **`.cursor/mcp.json`** (`mcpServers` key).
+
+1. Open this repo as the **workspace root** (`cursor_ied_project`).
+2. Run `npm install` once (builds MCP server via `postinstall`).
+3. **Reload the window** or start a **new chat** (skills load at session start).
+4. Open **Customize** (sidebar) → confirm **dtps-text-processing** under MCP; enable if toggled off.
+5. **Settings → Rules → Agent Skills** — you should see `dtps-orchestrate`, `dtps-template-load`, etc. (folder name must match `name:` in each `SKILL.md`).
+6. Invoke skill **dtps-orchestrate** or ask the agent to use DTPS MCP tools.
+7. Subagent **complex-template-resolver** lives in `.cursor/agents/` (also `agents/` + `AGENTS.md` for docs).
+
+VS Code / Copilot still use `.vscode/mcp.json` (`servers` key) if you use that stack in parallel.
 
 ## Reference
 
